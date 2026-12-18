@@ -4,9 +4,22 @@ const INSTAGRAM = "https://www.instagram.com/inspirarte.aromas/";
 const LOGO = "logo.png";
 
 // 📷 Fotos de productos: una por página, en orden (URL o data:). Si falta, se muestra un marco con la flor de la marca.
-const FOTOS = ["adorno.jpg", "velaceramica.jpg", "boxveladifusor.jpg", "jabonliquido.jpg", "perlas.jpg", "perfumepulseradifuhombre.jpg", "perfumepulseramujer.jpg", "difusor.jpg", "bodysplash.jpg", "perfume.jpg"];
+const FOTOS = [
+  "adorno.jpg",
+  "velaceramica.jpg",
+  "boxveladifusor.jpg",
+  "jabonliquido.jpg",
+  "perlas.jpg",
+  "perfumepulseradifuhombre.jpg",
+  "perfumepulseramujer.jpg",
+  "difusor.jpg",
+  "bodysplash.jpg",
+  "perfume.jpg",
+  "difudeauto.jpg" // <-- Página 11: reemplazá "" por el nombre de tu foto (ej: "nuevo.jpg")
+];
 const FLOR = '<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="1.3"><g transform="translate(50 50)"><ellipse rx="9" ry="24" cy="-22"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(72)"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(144)"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(216)"/><ellipse rx="9" ry="24" cy="-22" transform="rotate(288)"/><circle r="2.5"/></g></svg>';
 const A = s => s.split(",").map(x => x.trim());
+const SOLO_AROMAS = new Set([1, 4, 5, 9, 10]); // Si la página 11 también es solo aromas, agregá 11 acá
 const productos = [
   {n:"Adorno Navideño", d:"Un detalle decorativo que combina el espíritu navideño con aromas agradables para llenar tus espacios de magia y calidez.", a:"Vainilla,Lavanda,Coco,Bambú,Sándalo,Jazmín,Canela,Manzana verde,Frutos rojos,Cítricos,Eucalipto,Rosas,Pino navideño,Ámbar,Té blanco,Flor de cerezo"},
   {n:"Velas Aromáticas de Cerámica", d:"Velas decorativas que aportan una iluminación cálida y delicados aromas para crear ambientes acogedores.", a:"Vainilla,Canela y manzana,Naranja y clavo de olor,Pino,Chocolate,Caramelo,Lavanda,Sándalo,Coco,Frutos del bosque,Mandarina,Cedro,Almizcle,Algodón,Jengibre"},
@@ -17,13 +30,18 @@ const productos = [
   {n:"Perfume Femenino y Pulsera", d:"Una fragancia para acompañarte todos los días, junto con un accesorio que complementa tu estilo.", a:"Lavanda,Eucalipto,Menta,Naranja dulce,Limón,Romero,Árbol de té,Ylang ylang,Cedro,Pino,Sándalo,Geranio,Bergamota,Pomelo,Manzanilla"},
   {n:"Difusor de Varilla", d:"Perfuma tus ambientes de manera continua y delicada, con un aroma exquisito.", a:"Auto nuevo,Vainilla,Cítricos,Lavanda,Brisa marina,Manzana,Coco,Sándalo,Café,Cuero,Menta,Frutos rojos,Bambú,Ámbar,Pino"},
   {n:"Body Splash", d:"Ideal para después de la ducha, aporta una sensación de frescura y un aroma suave y agradable para sentirte bien durante el día.", a:"Lavanda,Rosas,Vainilla,Coco,Eucalipto,Flor de cerezo,Jazmín,Avena y miel,Frutos rojos,Té verde,Naranja,Manzanilla,Almendras,Sándalo,Menta"},
-  {n:"Perfume", d:"Fragancias que acompañan tu personalidad y dejan una huella única en cada momento.", a:"Lavanda,Rosas,Vainilla,Jazmín,Algodón,Talco,Sándalo,Canela,Naranja y clavo,Pino,Manzana,Coco,Flores blancas,Lirio,Ámbar,Cedro"}
+  {n:"Perfume", d:"Fragancias que acompañan tu personalidad y dejan una huella única en cada momento.", a:"Lavanda,Rosas,Vainilla,Jazmín,Algodón,Talco,Sándalo,Canela,Naranja y clavo,Pino,Manzana,Coco,Flores blancas,Lirio,Ámbar,Cedro"},
+  {n:"Difusor de Auto", d:"Mantiene tu vehículo siempre perfumado con tu aroma favorito, creando un ambiente agradable y fresco en cada viaje.", a:"Vainilla,Lavanda,Coco"} // <-- Editá nombre, descripción y aromas
 ];
 
 const book = document.getElementById("book");
 let html = `<section class="page cover"><img src="${LOGO}" alt="Inspirarte · Tienda de aromas"><div class="tag">Catálogo<b>Edición Navideña</b></div></section>`;
 productos.forEach((p, i) => {
-  html += `<section class="page"><div class="photo">${FOTOS[i] ? `<img src="${FOTOS[i]}" alt="${p.n}">` : FLOR}</div><h2>${p.n}</h2><div class="rule"></div><p class="desc">${p.d}</p></section>`;
+  const nro = i + 1;
+  const variante = SOLO_AROMAS.has(nro)
+    ? "Variedad de aromas"
+    : "Variedad de aromas y modelos";
+  html += `<section class="page"><div class="photo">${FOTOS[i] ? `<img src="${FOTOS[i]}" alt="${p.n}">` : FLOR}</div><h2>${p.n}</h2><div class="rule"></div><p class="desc">${p.d}</p><p class="label">${variante}</p></section>`;
 });
 html += `<section class="page contact"><img class="logo" src="${LOGO}" alt="Inspirarte"><div class="star">✦</div><h2>Contacto</h2><div class="rule"></div><p>Hacé tu pedido o consultanos por aromas y combinaciones.<br>¡Feliz Navidad!</p><a class="btn fill" href="${INSTAGRAM}" target="_blank" rel="noopener">@inspirarte.aromas</a><a class="btn" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a><p class="tel"><a href="tel:+542494697318">+54 249 4697318</a></p></section>`;
 book.innerHTML = html;
