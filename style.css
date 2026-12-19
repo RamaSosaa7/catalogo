@@ -49,21 +49,41 @@ h2{margin-top:2px;font-size:clamp(19px,5.4vw,26px)}
 .arrow:hover{background:#fff;color:var(--deep)}
 .arrow:disabled{opacity:.25;cursor:default;pointer-events:none}
 .dots{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#fff;font-size:12px;letter-spacing:.3em;z-index:2}
+.price{margin-top:auto;padding-top:10px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(14px,3.8vw,18px);color:var(--deep);letter-spacing:.08em}
+.label{margin-top:4px;padding-top:0}
 @media(max-width:560px){.arrow{position:fixed;top:50%;transform:translateY(-50%);width:36px;height:36px;z-index:3;font-size:16px}#prev{left:2px}#next{right:2px}.book{width:min(78vw,calc(76vh*0.72))}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#fbf8f1}}
-@media (max-width: 560px) {
-  .book { width: min(90vw, calc((100vh - 130px) * 0.6875)); }
-  @supports (height: 100dvh) {
-    .book { width: min(90vw, calc((100dvh - 130px) * 0.6875)); }
+@media (max-width: 560px), (max-height: 760px) {
+  .page {
+    padding: clamp(10px, 2.4vh, 18px) clamp(12px, 3.2vw, 18px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .page::-webkit-scrollbar { display: none; }
+
+  .photo {
+    flex: 1 1 0;
+    min-height: 96px;
+    max-height: 52%;
+    margin-bottom: 6px;
   }
 
-  /* flechas abajo, al costado del contador, para que no tapen la página */
-  #prev, #next { top: auto; transform: none; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
-  #prev { left: calc(50% - 90px); }
-  #next { right: calc(50% - 90px); }
+  .page h2 {
+    font-size: clamp(15px, 2.7vh, 21px);
+    line-height: 1.1;
+    margin-top: 0;
+  }
 
-  /* página de contacto más compacta */
-  .contact .logo { width: 38%; margin-bottom: 4px; }
-  .contact .btn { margin-top: 8px; padding: 9px 18px; }
-  .tel { margin-top: 10px; }
+  .rule { margin: 4px auto; }
+
+  .desc {
+    font-size: clamp(10.5px, 1.85vh, 13px);
+    line-height: 1.35;
+    max-width: 36ch;
+  }
+
+  .label {
+    padding-top: 6px;
+    font-size: clamp(8.5px, 1.6vh, 10px);
+  }
 }
