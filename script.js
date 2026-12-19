@@ -23,7 +23,7 @@ const SOLO_AROMAS = new Set([5]);
 const TRES_AROMAS = new Set([1, 2, 3]);
 const productos = [
   {n:"Adorno Navideño", d:"Para llenar tu árbol de magia y calidez.", p:"$18.000", a:"Vainilla,Lavanda,Coco,Bambú,Sándalo,Jazmín,Canela,Manzana verde,Frutos rojos,Cítricos,Eucalipto,Rosas,Pino navideño,Ámbar,Té blanco,Flor de cerezo"},
-  {n:"Velas Aromáticas de Cerámica", d:"Velas aromáticas en cerámica artesanal, para disfrutar de su aroma y conservar el tazón o la bandeja como un lindo objeto decorativo. Incluyen su apagavelas.", p:"$38.000", a:"Vainilla,Canela y manzana,Naranja y clavo de olor,Pino,Chocolate,Caramelo,Lavanda,Sándalo,Coco,Frutos del bosque,Mandarina,Cedro,Almizcle,Algodón,Jengibre"},
+  {n:"Velas Aromáticas de Cerámica", d:"Velas aromáticas en cerámica artesanal, para disfrutar de su aroma y conservar el tazón y la bandeja como un lindo objeto decorativo. Incluyen su apagavelas.", p:"$38.000", a:"Vainilla,Canela y manzana,Naranja y clavo de olor,Pino,Chocolate,Caramelo,Lavanda,Sándalo,Coco,Frutos del bosque,Mandarina,Cedro,Almizcle,Algodón,Jengibre"},
   {n:"Vela Aromática y Difusor", d:"La combinación perfecta para perfumar tus espacios y aportar un toque de calidez y armonía.", p:"$48.000", a:"Brisa marina,Limón,Lavanda,Bambú,Pomelo,Vainilla,Flores blancas,Menta,Pino navideño,Manzana,Jazmín,Eucalipto,Cítricos,Rosas,Lino"},
   {n:"Jabón Líquido y Spray de Ambiente", d:"Tus manos siempre limpias e hidratadas. Presentados en un delicado neceser artesanal.", p:"$38.000", a:"Algodón,Lavanda,Talco,Vainilla,Flor de cerezo,Jazmín,Rosas,Coco,Bebé,Brisa de verano,Ámbar,Almizcle,Té verde,Peonía,Lirio"},
   {n:"Perlas Aromáticas", d:"Pequeñas perlas perfumadas que liberan una fragancia agradable, ideales para aromatizar placares o cajones. Presentación en hermosa bolsita de crochet.", p:"$18.000", a:"Sándalo,Palo santo,Lavanda,Rosas,Mirra,Incienso,Canela,Vainilla,Jazmín,Patchouli,Eucalipto,Naranja,Ruda,Copal,Citronela,Flores de loto"},
@@ -47,7 +47,7 @@ productos.forEach((p, i) => {
   }
   html += `<section class="page"><div class="photo">${FOTOS[i] ? `<img src="${FOTOS[i]}" alt="${p.n}">` : FLOR}</div><h2>${p.n}</h2><div class="rule"></div><p class="desc">${p.d}</p>${p.p ? `<p class="price">${p.p}</p>` : ""}${variante ? `<p class="label">${variante}</p>` : ""}</section>`;
 });
-html += `<section class="page contact"><img class="logo" src="${LOGO}" alt="Inspirarte"><div class="star">✦</div><h2>Contacto</h2><div class="rule"></div><p>Hacé tu pedido o consultanos por aromas y combinaciones.<br>¡Felices Fiestas!</p><a class="btn fill" href="${INSTAGRAM}" target="_blank" rel="noopener">@inspirarte.aromas</a><a class="btn" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a><p class="tel"><a href="tel:+542494697318">+54 249 4697318</a></p></section>`;
+html += `<section class="page contact"><img class="logo" src="${LOGO}" alt="Inspirarte"><div class="star">✦</div><h2>Contacto</h2><div class="rule"></div><p>Hacé tu pedido y consultanos por aromas y combinaciones.<br>¡Felices Fiestas!</p><a class="btn fill" href="${INSTAGRAM}" target="_blank" rel="noopener">@inspirarte.aromas</a><a class="btn" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a><p class="tel"><a href="tel:+542494697318">+54 249 4697318</a></p></section>`;
 book.innerHTML = html;
 if (WHATSAPP) { const w = document.getElementById("wa"); w.href = "https://wa.me/" + WHATSAPP; w.hidden = false; }
 
